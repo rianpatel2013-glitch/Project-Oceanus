@@ -19,7 +19,7 @@ PAGES = {
     '/technology/structure': 'structure.html',
     '/technology/software': 'software.html',
     '/technology/capsule': 'capsule.html',
-    '/flight-log': 'flight_log.html',
+    '/flight-log': 'log.html',
     '/trivia': 'trivia.html',
     '/news': 'news.html',
     '/learn-more': 'learn_more.html',
