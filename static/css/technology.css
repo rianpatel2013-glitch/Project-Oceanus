@@ -1,0 +1,195 @@
+/* Project Oceanus - technology page */
+
+:root {
+    --blue: #2d6587;    /* lighter blue for the picture boxes */
+    --black: #03060f;   /* almost black */
+    --navy: #1d3850;    /* page background */
+    --purple: #6b6fb0;  /* outlines only */
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--white);
+    font-family: Outfit, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+h1,
+h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    line-height: 1.05;
+    margin: 0;
+}
+
+/* title area at the top of each page */
+.banner {
+    padding: 4rem 5vw 1.5rem;
+    text-align: center;
+}
+
+.banner h1 {
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 600;
+    max-width: 18ch;
+    margin: 0 auto;
+}
+
+.banner h1 em {
+    font-style: italic;
+}
+
+.banner p {
+    max-width: 52ch;
+    margin: 1.1rem auto 0;
+    font-size: 1.25rem;
+}
+
+/* each section fills one screen: picture on one side, text on the other */
+.block {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 5rem 5vw;
+}
+
+/* the first section sits right under the title instead of a whole screen down */
+main > .block:first-of-type {
+    min-height: 0;
+    padding-top: 2rem;
+}
+
+/* every second section flips sides */
+.block:nth-of-type(even) {
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.block:nth-of-type(even) .photo {
+    order: 2;
+}
+
+/* picture boxes (placeholders until the real images are ready) */
+.photo {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--blue);
+    border: 1px solid var(--purple);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* text side */
+.text h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.text h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.text p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* "It helps" line, or the role on the crew page */
+.extra {
+    margin-top: 1.8rem !important;
+}
+
+.extra strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* centered section with a short sentence and a row of facts */
+.center-block {
+    padding: 5rem 5vw;
+    text-align: center;
+}
+
+.center-block h2 {
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.tagline {
+    max-width: 44ch;
+    margin: 0.8rem auto 2.5rem;
+    font-size: 1.2rem;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.5rem;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+.facts div {
+    border: 1px solid var(--purple);
+    padding: 1.5rem 1rem;
+}
+
+.facts strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.facts span {
+    font-size: 1rem;
+}
+
+/* scroll animation: everything fades up the same way (see js/scroll.js) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* phones: one column, picture on top */
+@media (max-width: 700px) {
+    .block,
+    .block:nth-of-type(even) {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        padding: 3rem 1.25rem;
+    }
+
+    .block:nth-of-type(even) .photo {
+        order: 0;
+    }
+}
