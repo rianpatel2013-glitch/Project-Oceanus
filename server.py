@@ -16,9 +16,8 @@ def api_chat():
 
 PAGES = {
     '/crew': 'crew.html',
-    '/technology/structure': 'structure.html',
+    '/technology/spaceship': 'spaceship.html',
     '/technology/software': 'software.html',
-    '/technology/capsule': 'capsule.html',
     '/flight-log': 'log.html',
     '/trivia': 'trivia.html',
     '/news': 'news.html',
@@ -35,7 +34,7 @@ for path, template in PAGES.items():
     add_page(path, template)
 
 @app.errorhandler(404)
-@app.errorhandler(TemplateNotFound)   # route exists, but its page isn't built yet
+@app.errorhandler(TemplateNotFound)
 def not_found(e):
     return render_template(
         'error.html',
