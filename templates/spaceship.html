@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Oceanus | Spaceship</title>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/spaceship.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+    <script src="{{ url_for('static', filename='js/navbar.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/scroll.js') }}" defer></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="{{ url_for('static', filename='js/technology.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}" data-endpoint="{{ url_for('api_chat') }}"
+        defer></script>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <header class="banner">
+        <h1>The Space-<em>Ship</em></h1>
+        <p>Everything the crew needs between launch and landing on Titan. Four systems protect the ship, house the crew,
+            shield them from radiation, and keep the air and water clean. The trip to Saturn takes a very long time, so
+            each system has to keep working the whole way. Here is how each one does its job.</p>
+    </header>
+
+    <main>
+        <!-- 1. Structure and propulsion -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/structure-propulsion.glb') }}"
+                    alt="Propulsion structure CAD model" environment-image="neutral" exposure="1.05"
+                    shadow-intensity="0.7" camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Structure and Propulsion Systems</h2>
+                <h3>Features</h3>
+                <p>A steel frame with ceramic heat tiles on the bottom. The tiles protect the ship when it drops into
+                    Titan’s thick air, and the frame is built to handle the shaking of launch and landing. Four engines
+                    at the back slow the ship down for the last part of the landing.</p>
+                <p class="extra"><strong>It helps:</strong> Titan’s air is so thick that a heat shield and parachutes
+                    slow the ship down. That means it needs less fuel to land.</p>
+            </div>
+        </section>
+
+        <!-- 2. Habitats and living decks -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/living-decks.glb') }}"
+                    alt="Living decks CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Habitats and Living Decks</h2>
+                <h3>Features</h3>
+                <p>A few floors built for a long trip. The crew eats together on the dining deck, sleeps in quiet pods,
+                    and works out on machines with bungee straps. The exercise helps stop bone and muscle loss in
+                    microgravity.</p>
+                <p class="extra"><strong>It helps:</strong> Future ships could have a garden deck to grow fresh food on
+                    the way.</p>
+            </div>
+        </section>
+
+        <!-- 3. Radiation shielding and storm shelter -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/shelter.glb') }}"
+                    alt="Shelter CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Core Radiation Shielding / Storm Shelter</h2>
+                <h3>Features</h3>
+                <p>In the middle of the ship is a shelter with no windows. The water tanks wrap around it, and all that
+                    water blocks harmful radiation from the Sun. The crew can stay inside for as long as a storm lasts.
+                </p>
+                <p class="extra"><strong>It helps:</strong> In a solar storm the crew goes into the shelter. The ship
+                    warns them early using space weather data.</p>
+            </div>
+        </section>
+
+        <!-- 4. Life support -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/life-support.glb') }}"
+                    alt="Life support CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Environmental Control and Life Support</h2>
+                <h3>Features</h3>
+                <p>The ship recycles what it has. It turns the carbon dioxide we breathe out back into oxygen, and it
+                    cleans sweat and wastewater into drinking water. Almost nothing leaves the ship, which matters when
+                    help and supplies are so far away.</p>
+                <p class="extra"><strong>It helps:</strong> Titan is -179°C outside, so this system also keeps the
+                    inside warm and the air safe.</p>
+            </div>
+        </section>
+
+
+        <!-- The journey -->
+        <section class="center-block">
+            <h2>The journey</h2>
+            <p class="tagline">Five steps from Earth to a base on Titan.</p>
+            <div class="facts">
+                <div><strong>Launch</strong><span>The ship lifts off and leaves Earth’s orbit.</span></div>
+                <div><strong>Cruise</strong><span>The crew lives on board for the long trip to Saturn.</span></div>
+                <div><strong>Entry</strong><span>Heat tiles protect the ship as it drops into Titan’s air.</span></div>
+                <div><strong>Landing</strong><span>Parachutes and engines set it down next to a methane lake.</span>
+                </div>
+                <div><strong>Base</strong><span>The crew builds a base and studies the ice and lakes.</span></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

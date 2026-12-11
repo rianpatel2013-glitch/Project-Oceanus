@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Oceanus | Software</title>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/software.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+    <script src="{{ url_for('static', filename='js/navbar.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/scroll.js') }}" defer></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="{{ url_for('static', filename='js/technology.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}" data-endpoint="{{ url_for('api_chat') }}"
+        defer></script>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <header class="banner">
+        <h1>Computer and Technology <em>Systems</em></h1>
+        <p>Four systems run the ship, and they have to keep working more than a billion kilometers from home. The flight
+            computer steers, the internal network links every room and sensor, the laser sends data back to Earth, and
+            the AI catches problems before the crew does. Nothing on Titan is close by, so each system has to work
+            without any help. Here is what each one does and why the crew needs it.</p>
+    </header>
+
+    <main>
+        <!-- 1. Central flight computer -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/computer.glb') }}"
+                    alt="Flight Computer CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Central Flight Computer</h2>
+                <h3>Features</h3>
+                <p>The flight computer flies the ship. It plans the route, checks it all the time, and fixes the course
+                    by itself on the way to Saturn. If one part of the computer fails, a backup takes over so the ship
+                    never loses control.</p>
+                <p class="extra"><strong>It helps:</strong> Messages from Earth take over an hour to get to Titan, so
+                    the ship can’t wait for orders.</p>
+            </div>
+        </section>
+
+        <!-- 2. Internal communication mesh -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/communication-mesh.glb') }}"
+                    alt="Communication mesh CAD model" environment-image="neutral" exposure="1.05"
+                    shadow-intensity="0.7" camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Internal Communication Mesh</h2>
+                <h3>Features</h3>
+                <p>A wireless network inside the ship. It connects the crew tablets, the sensors, and the life support,
+                    so the crew can check any part of the ship from anywhere on board. It also shows a warning right
+                    away if something looks wrong.</p>
+                <p class="extra"><strong>It helps:</strong> Each sensor can pass messages to the next one, so if a part
+                    breaks the rest can still talk.</p>
+            </div>
+        </section>
+
+        <!-- 3. Laser transmitter -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/laser-transmitter.glb') }}"
+                    alt="Laser transmitter CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Deep Space Laser Transmitter</h2>
+                <h3>Features</h3>
+                <p>Instead of radio, the ship sends data home with infrared lasers. That lets it send big files, photos,
+                    and video logs, not just short messages. The laser has to be aimed very carefully, since Earth is a
+                    tiny target from Titan.</p>
+                <p class="extra"><strong>It helps:</strong> Lasers carry a lot more data than radio, so people on Earth
+                    could watch video from Titan, just a little late.</p>
+            </div>
+        </section>
+
+        <!-- 4. Maintenance AI -->
+        <section class="block">
+            <div class="cad-viewer">
+                <model-viewer class="cad-model" src="{{ url_for('static', filename='cad/maintenance-ai.glb') }}"
+                    alt="Maintenance AI CAD model" environment-image="neutral" exposure="1.05" shadow-intensity="0.7"
+                    camera-controls auto-rotate>
+                </model-viewer>
+            </div>
+            <div class="text">
+                <h2>Maintenance AI</h2>
+                <h3>Features</h3>
+                <p>An AI on board checks the ship’s equipment all day. It notices small problems early, before they turn
+                    into big ones. When something does break, it shows the crew how to fix it step by step.</p>
+                <p class="extra"><strong>It helps:</strong> Earth is more than an hour away, so the crew needs help
+                    right there. The AI also learns from each repair.</p>
+            </div>
+        </section>
+
+
+        <!-- Fast facts -->
+        <section class="center-block">
+            <h2>Fast facts</h2>
+            <p class="tagline">A few numbers that show why this is hard.</p>
+            <div class="facts">
+                <div><strong>1 hour+</strong><span>One-way message delay between Titan and Earth</span></div>
+                <div><strong>-179°C</strong><span>Average temperature on Titan’s surface</span></div>
+                <div><strong>1.5×</strong><span>Titan’s surface air pressure compared with Earth’s</span></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>
