@@ -22,7 +22,6 @@ PAGES = {
     '/interactive-learning': 'learning.html',
     '/news': 'news.html',
     '/learn-more': 'learn_more.html',
-    '/help': 'help.html',
     '/reference': 'reference.html',
     '/solar-system': 'solar_system.html',
 }
@@ -39,8 +38,8 @@ def not_found(e):
     return render_template(
         'error.html',
         code=404,
-        title='Mission Not Found',
-        message="This page doesn't exist yet, or hasn't launched. Head back to base."
+        title='Page Not Found',
+        message="This page doesn't exist yet. Head back to the website using the button or navigation bar."
     ), 404
 
 @app.errorhandler(500)
@@ -48,8 +47,8 @@ def server_error(e):
     return render_template(
         'error.html',
         code=500,
-        title='Mission Failure',
-        message='Something went wrong on our end. Please try again shortly.'
+        title='Page Failure',
+        message='Something went wrong on our end. Please refresh the page or return to the home page.'
     ), 500
 
 if __name__ == '__main__':
