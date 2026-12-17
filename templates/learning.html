@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Learning · Project Genesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+<script src="{{ url_for('static', filename='js/navbar.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/learning.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}" data-endpoint="{{ url_for('api_chat') }}" defer></script>
+</head>
+<body>
+{% include 'navbar.html' %}
+
+<main id="main-content">
+  <div class="wrap">
+    <h1>Interactive Learning</h1>
+    <p class="page-intro">Three ways to train for the journey to Mars: study the facts with flashcards, test yourself in the quiz, then put it all to work flying your own rocket. Start anywhere &mdash; every tool draws on the same space knowledge.</p>
+
+    <div class="quick-stats" aria-label="Page at a glance">
+      <div class="quick-stat"><b>3</b><span>Topics to master</span></div>
+      <div class="quick-stat"><b>30</b><span>Quiz questions</span></div>
+      <div class="quick-stat"><b>30</b><span>Flashcards</span></div>
+      <div class="quick-stat"><b>6</b><span>Rocket tiers to unlock</span></div>
+    </div>
+
+    <div class="learn-grid">
+
+      <!-- SPACE TRIVIA FLASHCARDS -->
+      <section class="learn-col" aria-labelledby="flashHeading">
+        <h2 id="flashHeading">Space Flashcards</h2>
+        <div class="col-body">
+          <div class="topic-select" id="fcTopicSelect">
+            <p class="topic-label">Pick a topic</p>
+            <div class="topic-pills" id="fcTopicPills"></div>
+          </div>
+          <div class="fc-progress" id="fcProgress" hidden>CARD 1 / 8</div>
+          <div class="flashcard" id="flashcard" hidden>
+            <div class="flashcard-inner">
+              <div class="fc-face front"><p id="fcFront"></p></div>
+              <div class="fc-face back"><p id="fcBack"></p></div>
+            </div>
+          </div>
+          <p class="fc-hint" id="fcHint" hidden>Tap the card to flip it</p>
+        </div>
+        <div class="col-actions">
+          <button class="btn" id="fcStart">Start Trivia</button>
+          <div class="fc-nav-row">
+            <button class="btn" id="fcPrev" hidden>Previous</button>
+            <button class="btn" id="fcNext" hidden>Next</button>
+          </div>
+          <button class="btn ghost" id="fcChangeTopic" hidden>Change Topic</button>
+        </div>
+      </section>
+
+      <!-- QUIZZES -->
+      <section class="learn-col" aria-labelledby="quizHeading">
+        <h2 id="quizHeading">Quizzes</h2>
+        <div class="col-body" id="quizBody">
+          <div class="topic-select" id="quizTopicSelect">
+            <p class="topic-label">Pick a topic</p>
+            <div class="topic-pills" id="quizTopicPills"></div>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px;text-align:center;margin-top:16px;">10 questions on your chosen topic.</p>
+        </div>
+        <div class="col-actions">
+          <button class="btn" id="quizStart">Start Quiz</button>
+          <button class="btn" id="quizNext" hidden>Next Question</button>
+          <button class="btn" id="quizRetry" hidden>Choose New Topic</button>
+        </div>
+      </section>
+
+      <!-- SPACE GAME -->
+      <section class="learn-col game-panel" aria-labelledby="gameHeading">
+        <h2 id="gameHeading">Space Game</h2>
+        <div class="col-body" id="gameBody">
+
+          <div id="gameIntro">
+            <p style="color:var(--muted);font-size:13.5px;text-align:center;">Pilot the rocket through the asteroid field. Data orbs come in standard, silver, gold, and rare platinum — shooting stars and rocket upgrades both reinforce your hull.</p>
+            <div style="display:flex;justify-content:center;margin-top:14px;">
+              <button class="btn ghost" id="gameHowToBtn" type="button">How to Play</button>
+            </div>
+            <div class="game-howto" id="gameHowTo" hidden>
+              <h4>Objective</h4>
+              <p>Pilot your rocket through the asteroid field for as long as you can. Every data pickup earns points and reveals a real space fact — see how high you can score before your hull gives out.</p>
+
+              <h4>Controls</h4>
+              <ul>
+                <li>Arrow keys (← →) or A / D to steer left and right</li>
+                <li>On touch screens, drag your finger anywhere on the canvas</li>
+              </ul>
+
+              <h4>Things to collect</h4>
+              <ul>
+                <li><b>Teal data pod</b> — standard pickup, worth +1 point</li>
+                <li><b>Silver orb</b> — uncommon, worth +2 points</li>
+                <li><b>Gold star</b> — rare, worth +3 points</li>
+                <li><b>Platinum diamond</b> — very rare, worth +5 points</li>
+                <li><b>Shooting star</b> — a fast white streak; catching one adds +2 points <i>and</i> repairs 1 hull point</li>
+              </ul>
+
+              <h4>Things to avoid</h4>
+              <p>Brown, jagged asteroids cost you 1 hull point on impact. You start with 3 hull points — lose them all and the mission ends.</p>
+
+              <h4>Rocket upgrades</h4>
+              <p>Your rocket automatically upgrades as your score rises, and each upgrade also repairs 1 hull point (up to a maximum of 6):</p>
+              <ul>
+                <li>Prototype — starting rocket</li>
+                <li>Advanced — unlocks at 10 points</li>
+                <li>Elite — unlocks at 25 points</li>
+                <li>Legendary — unlocks at 50 points</li>
+                <li>Celestial — unlocks at 75 points</li>
+                <li>Interstellar — unlocks at 100 points</li>
+              </ul>
+
+              <h4>Goal</h4>
+              <p>There's no time limit — just dodge, collect, and see how many points and how high a rocket tier you can reach before running out of hull.</p>
+            </div>
+          </div>
+
+          <div id="gameActive" style="display:none;">
+            <div class="game-hud">
+              <div>POINTS: <b class="samples" id="gameScore">0</b></div>
+              <div>HULL: <b id="gameLives">3</b></div>
+              <div>ROCKET: <b id="gameTier">Prototype</b></div>
+            </div>
+            <div class="game-col-canvas-wrap">
+              <canvas id="gameCanvas" width="300" height="320" tabindex="0"></canvas>
+            </div>
+            <p class="game-fact" id="gameFact">Earn points to upgrade your rocket — collect data pods to learn as you fly.</p>
+            <p class="game-instructions">Arrow keys / A,D to move. Drag on touch screens.</p>
+          </div>
+
+          <div id="gameOver" class="game-over-panel" style="display:none;">
+            <div class="game-over-kicker">MISSION ENDED</div>
+            <div class="game-over-score" id="gameFinalScore">0</div>
+            <div class="game-over-label">Points earned</div>
+            <p class="game-over-msg" id="gameOverMsg"></p>
+            <button class="btn" id="gamePlayAgain">Play Again</button>
+          </div>
+
+        </div>
+        <div class="col-actions">
+          <button class="btn" id="gameStart">Start Game</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- STUDY PATH -->
+    <section class="info-section" aria-labelledby="pathHeading">
+      <h2 id="pathHeading">A simple study path</h2>
+      <ol class="path-steps">
+        <li>
+          <span class="path-num">1</span>
+          <div>
+            <h3>Learn it</h3>
+            <p>Pick a topic and flip through the flashcards. Read each question, say your answer out loud, then tap the card to check yourself.</p>
+          </div>
+        </li>
+        <li>
+          <span class="path-num">2</span>
+          <div>
+            <h3>Test it</h3>
+            <p>Take the 10-question quiz on the same topic. Every answer comes with a short explanation, so even misses teach you something.</p>
+          </div>
+        </li>
+        <li>
+          <span class="path-num">3</span>
+          <div>
+            <h3>Use it</h3>
+            <p>Fly the rocket. Each data pod you catch reveals another space fact, and the more you collect, the stronger your rocket becomes.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
