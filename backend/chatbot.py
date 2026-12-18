@@ -14,7 +14,7 @@ from google.genai.types import GenerateContentConfig, HttpOptions
 # Automatically locate .env in the repository root regardless of working directory
 load_dotenv(find_dotenv(), override=True)
 
-MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+MODEL = "gemini-3.5-flash-lite"
 
 KEY_NAMES = ["Gemini_API", "Backup_API", "Backup2_API"]
 
@@ -70,7 +70,7 @@ _CONFIG = GenerateContentConfig(
 _clients = {}                     # key_idx -> genai.Client, or None if that key is missing
 _clients_lock = threading.Lock()  # only for creating clients
 _lock = threading.Lock()          # only for the sessions dict
-_sessions = {}  # session_id -> {"chat": Chat, "key_idx": int, "model_idx": int, "last": float, "lock": Lock}
+_sessions = {}  # session_id -> {"chat": Chat, "key_idx": int, "last": float, "lock": Lock}
 
 
 # ───────────────────────── Markdown → safe HTML ─────────────────────────
@@ -138,9 +138,9 @@ def _available_keys():
     return [i for i in range(len(KEY_NAMES)) if _get_client(i) is not None]
 
 
-def _new_chat(key_idx, model_idx=0, history=None):
+def _new_chat(key_idx, history=None):
     return _get_client(key_idx).chats.create(
-        model=MODELS[model_idx],
+        model=MODEL,
         config=_CONFIG,
         history=history,
     )
@@ -151,7 +151,7 @@ def _is_rate_limited(err) -> bool:
 
 
 def _should_failover(err) -> bool:
-    """Errors where another key or model might work (quota, bad/disabled key, unknown model)."""
+    """Errors where another key might work (quota, bad/disabled key, no access to the model)."""
     code = getattr(err, "code", None)
     text = str(err)
     return code in (401, 403, 404, 429) or any(
@@ -175,9 +175,8 @@ def _get_session(session_id):
             if not keys:
                 raise RuntimeError(f"No API keys found. Check {', '.join(KEY_NAMES)} in your .env file.")
             sess = {
-                "chat": _new_chat(keys[0], 0),
+                "chat": _new_chat(keys[0]),
                 "key_idx": keys[0],
-                "model_idx": 0,
                 "last": now,
                 "lock": threading.Lock(),
             }
@@ -192,32 +191,27 @@ def _drop_session(session_id):
 
 
 def _candidates(sess):
-    """(key, model) pairs to try, in order: the current model on every key (current key first),
-    then the other model(s) on every key. For example, with cur_k=0 and cur_m=1 this gives
-    (0, 1), (1, 1), (0, 0), (1, 0)."""
-    cur_k, cur_m = sess["key_idx"], sess["model_idx"]
-    key_order = [cur_k] + [k for k in range(len(KEY_NAMES)) if k != cur_k]
-    model_order = [cur_m] + [m for m in range(len(MODELS)) if m != cur_m]
-    pairs = [(k, m) for m in model_order for k in key_order]
-    return [(k, m) for k, m in pairs if _get_client(k) is not None]
+    """Keys to try, in order: the current key first, then the others."""
+    current = sess["key_idx"]
+    order = [current] + [k for k in range(len(KEY_NAMES)) if k != current]
+    return [k for k in order if _get_client(k) is not None]
 
 
 def _ask(sess, query):
-    """Try the active key/model first, then fail over across the other keys and models."""
+    """Try the active key first, then fail over to the other keys."""
     candidates = _candidates(sess)
 
-    for attempt, (k_idx, m_idx) in enumerate(candidates):
+    for attempt, k_idx in enumerate(candidates):
         if attempt > 0:
             try:
                 history = sess["chat"].get_history()
             except Exception:
                 history = []
             sess["key_idx"] = k_idx
-            sess["model_idx"] = m_idx
-            sess["chat"] = _new_chat(k_idx, m_idx, history)
+            sess["chat"] = _new_chat(k_idx, history)
 
         start = time.time()
-        print(f"[chatbot] Attempt {attempt + 1}: key={k_idx}, model={MODELS[m_idx]}", flush=True)
+        print(f"[chatbot] Attempt {attempt + 1}: key={k_idx}, model={MODEL}", flush=True)
         try:
             res = sess["chat"].send_message(query)
             print(f"[chatbot] Attempt {attempt + 1} succeeded in {time.time() - start:.1f}s", flush=True)
@@ -267,7 +261,7 @@ def chat_post():
             try:
                 with sess["lock"]:
                     recent_history = sess["chat"].get_history()[-6:]
-                    sess["chat"] = _new_chat(sess["key_idx"], sess["model_idx"], recent_history)
+                    sess["chat"] = _new_chat(sess["key_idx"], recent_history)
                     response = _ask(sess, query)
                     text = (response.text or "").strip()
                     if text:
@@ -284,4 +278,4 @@ def chat_post():
     except Exception:  # noqa: BLE001 (never leak internals to the browser)
         traceback.print_exc()
         _drop_session(session_id)
-        return _reply(MSG_ERROR, 500)
+        return _reply(MSG_ERROR, 500) 
