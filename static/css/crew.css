@@ -1,21 +1,18 @@
 /* Project Oceanus - crew page */
 
 :root {
-    --blue: #2d6587;    /* lighter blue for the picture boxes */
-    --black: #03060f;   /* almost black */
-    --navy: #1d3850;    /* page background */
-    --purple: #6b6fb0;  /* outlines only */
+    --blue: #0c2447;    
+    --black: #03060f;   
+    --navy:   #060d24;
+    --purple: #6b6fb0;  
     --white: #ffffff;
-}
-
-* {
-    box-sizing: border-box;
+    --glow-blue: #3fb6ff;
 }
 
 body {
     margin: 0;
-    background: var(--navy);
-    color: var(--white);
+    background: linear-gradient(180deg, #03060f 0%, #081633 100%) fixed;
+    color: #ffffff;
     font-family: Outfit, Arial, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -181,7 +178,7 @@ main > .block:first-of-type {
     font-size: 1rem;
 }
 
-/* scroll animation: everything fades up the same way (see js/scroll.js) */
+
 .reveal {
     opacity: 0;
     transform: translateY(40px);
@@ -208,5 +205,36 @@ main > .block:first-of-type {
 
     .text h2 span {
         padding-left: 1.5em;
+    }
+}
+
+.banner h1 em{
+    font-style: italic;
+    display: inline-block;
+    padding: 0.05em 0.12em 0.14em 0;
+    margin-bottom: -0.14em;
+    background: linear-gradient( to top, #031f4a 0%, #0a4a9c 25%, #0e72c8 50%, #1e90e0 75%, #5cd0ff 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(30, 150, 230, 0.6));
+    animation: newsFire 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes newsFire {
+    from{
+        background-position: 0 0%;
+    }
+
+    to{
+        background-position: 0 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner h1 em {
+        animation: none;
     }
 }
