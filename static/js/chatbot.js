@@ -2,7 +2,7 @@
 
 // Mission Control: the Project Oceanus chat widget.
 // It builds its own markup, so a page only needs chatbot.css and this file.
-// Backend: POST /api/chat  { prompt, session_id }  ->  { response: "<html>", sources: [{title, url}] }
+// Backend: POST /api/chat  { prompt, session_id }  ->  { response: "<html>" }
 (() => {
     if (document.getElementById('vkChat')) return;
 
@@ -72,12 +72,11 @@
 
             <form class="vk-form" id="vkForm" autocomplete="off">
                 <textarea class="vk-input" id="vkInput" rows="1" maxlength="800"
-                    placeholder="Ask about Titan, the crew, the rocket…" aria-label="Your message"></textarea>
+                    placeholder="Type your questions here" aria-label="Your message"></textarea>
                 <button class="vk-send" id="vkSend" type="submit" aria-label="Send message" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg>
                 </button>
             </form>
-            <p class="vk-foot">AI can make mistakes, so double-check important facts.</p>
         </section>
 
         <button class="vk-nudge" id="vkNudge" type="button" tabindex="-1">
@@ -111,32 +110,7 @@
     // For a long answer, show where it STARTS instead of dumping the reader at the end
     function scrollToMessage(el) { log.scrollTop = Math.max(0, el.offsetTop - 12); }
 
-    function makeSources(sources) {
-        const list = (sources || []).filter((s) => s && /^https?:\/\//i.test(s.url));
-        if (!list.length) return null;
-
-        const details = document.createElement('details');
-        details.className = 'vk-sources';
-        const summary = document.createElement('summary');
-        summary.textContent = list.length === 1 ? '1 source' : list.length + ' sources';
-        details.appendChild(summary);
-
-        const ul = document.createElement('ul');
-        list.forEach((s) => {
-            const li = document.createElement('li');
-            const a = document.createElement('a');
-            a.href = s.url;
-            a.textContent = s.title || s.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            li.appendChild(a);
-            ul.appendChild(li);
-        });
-        details.appendChild(ul);
-        return details;
-    }
-
-    // role: 'user' | 'bot'.  content: { text } (plain) or { html, sources } (from the server)
+    // role: 'user' | 'bot'.  content: { text } (plain) or { html } (from the server)
     function addMessage(role, content) {
         const el = document.createElement('div');
         el.className = 'vk-msg ' + role;
@@ -144,11 +118,12 @@
         if (content.html !== undefined) {
             el.innerHTML = content.html;               // server escapes model output before rendering
             el.querySelectorAll('a').forEach((a) => {
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
+                const href = a.getAttribute('href') || '';
+                if (!href.startsWith('/')) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
             });
-            const sources = makeSources(content.sources);
-            if (sources) el.appendChild(sources);
         } else {
             el.textContent = content.text;
         }
@@ -163,7 +138,7 @@
 
     function renderWelcome(withChips) {
         addMessage('bot', {
-            html: '<p>Hi, I\'m <strong>Mission Control</strong> 🚀 Ask me anything about Titan, our rocket, or the crew heading there.</p>',
+            html: '<p>Welcome to <strong>Mission Control</strong> 🚀 Ask me anything about Titan, our spacecraft, or the Project Oceanus crew.</p>',
         });
 
         if (!withChips) return;
@@ -184,7 +159,7 @@
     function renderAll() {
         log.innerHTML = '';
         renderWelcome(history.length === 0);
-        history.forEach((m) => addMessage(m.r === 'u' ? 'user' : 'bot', m.r === 'u' ? { text: m.t } : { html: m.h, sources: m.s }));
+        history.forEach((m) => addMessage(m.r === 'u' ? 'user' : 'bot', m.r === 'u' ? { text: m.t } : { html: m.h }));
         scrollToBottom();
     }
 
@@ -258,13 +233,13 @@
             // The server sends a friendly message even on errors, so read the body either way
             const data = await res.json().catch(() => ({}));
             reply = data.response
-                ? { html: data.response, sources: res.ok ? (data.sources || []) : [] }
-                : { html: '<p>That transmission didn\'t come through. Please try again.</p>' };
+                ? { html: data.response }
+                : { html: '<p>Mission Control couldn\'t complete that response. Please try asking again.</p>' };
         } catch (err) {
             reply = {
                 html: err.name === 'AbortError'
-                    ? '<p>That took too long, so I lost the signal. Please try again.</p>'
-                    : '<p>I can\'t reach Mission Control right now. Check your connection and try again.</p>',
+                    ? '<p>That request timed out. Please try asking your question again.</p>'
+                    : '<p>Unable to reach Mission Control. Please check your internet connection and try again.</p>',
             };
         } finally {
             clearTimeout(timeout);
@@ -272,7 +247,7 @@
         }
 
         const el = addMessage('bot', reply);
-        history.push({ r: 'b', h: reply.html, s: reply.sources });
+        history.push({ r: 'b', h: reply.html });
         saveHistory();
         setBusy(false);
         scrollToMessage(el);
