@@ -18,6 +18,13 @@
     font-family: 'Outfit', sans-serif;
 }
 
+/* Size the bar the same way on every page, so its padding never pushes it off screen */
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+    box-sizing: border-box;
+}
+
 /* ─── The glass bar: edge to edge, touching the top, dark subtle gradient ─── */
 .nav-glass {
     position: relative;
