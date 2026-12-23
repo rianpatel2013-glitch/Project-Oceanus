@@ -1,6 +1,7 @@
 // Add color to CAD Designs
 const viewers = document.querySelectorAll('.cad-model');
 
+// Have a different color for each piece - matching with title
 viewers.forEach((viewer) => {
     viewer.addEventListener('load', () => {
         const materials = viewer.model?.materials ?? [];
